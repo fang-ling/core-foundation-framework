@@ -3,11 +3,11 @@
 ##===----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------===##
 ##
 ##  PreviewDocumentation.sh
-##  core-foundation-kit
+##  core-foundation-framework
 ##
 ##  Created by Fang Ling on 2026/8/16.
 ##
-##  This file is part of the CoreFoundationKit open source project
+##  This file is part of the CoreFoundationFramework open source project
 ##
 ##  Copyright (c) 2026 Fang Ling <fangling@fangl.ing>
 ##  Licensed under Apache License v2.0
@@ -18,27 +18,37 @@
 ##
 ##===----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------===##
 
-SYMBOLS_FOLDER="/dev/shm/symbol-graphs"
-OUTPUT_FOLDER="/dev/shm/docc"
+set -eou pipefail
 
-clang \
-    -extract-api \
-    --product-name=CoreFoundationKit \
-    -o $SYMBOLS_FOLDER/CoreFoundationKit.symbols.json \
-    -x c-header \
-    "Sources/CoreFoundationKit/Base/CoreFoundationObject.h" \
-    "Sources/CoreFoundationKit/Values and Collections/Basic Values/Ranges/CoreFoundationRange.h" \
-    "Sources/CoreFoundationKit/Values and Collections/Collections/Arrays and Dictionaries/CoreFoundationArray.h" \
-    "Sources/CoreFoundationKit/Values and Collections/Strings and Text/Strings and Characters/CoreFoundationString.h" \
-    -I . \
-    -I Sources/CoreFoundationKit/Includes \
-    -I ../c-kit/Sources/CKit/Includes
+FOLDER_PREFIX=$([[ "$(uname -s)" == "Darwin" ]] && echo "/tmp" || echo "/dev/shm")
+SYMBOLS_FOLDER=$FOLDER_PREFIX"/symbol-graphs"
+OUTPUT_FOLDER=$FOLDER_PREFIX"/docc"
+DOCC=$([[ "$(uname -s)" == "Darwin" ]] && echo "xcrun docc" || echo "docc")
 
-docc convert Sources/CoreFoundationKit/Documentation.docc -o $OUTPUT_FOLDER --additional-symbol-graph-dir $SYMBOLS_FOLDER
+FRAMEWORK_NAME="CoreFoundationFramework"
+HEADERS=(
+  Sources/$FRAMEWORK_NAME/Includes/$FRAMEWORK_NAME/Utilities/ByteOrderUtilities/MiscellaneousFunctions/CoreFoundationByteOrderSwap4Bytes.h
+)
 
-echo "========================================"
-echo "Starting Local Preview Server"
-echo "    Address: http://"$(ip route get 1.1.1.1 | grep -oP '(?<=src\s)\d+(\.\d+){3}')"/documentation/corefoundationkit"
-echo "========================================"
+clang                                               \
+    -extract-api                                    \
+    --product-name=$FRAMEWORK_NAME                  \
+    -o $SYMBOLS_FOLDER/$FRAMEWORK_NAME.symbols.json \
+    -x c-header                                     \
+    "${HEADERS[@]}"                                 \
+    -ISources/$FRAMEWORK_NAME/Includes              \
+    -I../c-framework/Sources/CFramework/Includes    \
+    -I.
 
-python3 -m http.server 80 --directory $OUTPUT_FOLDER
+if [[ "$(uname -s)" == "Darwin" ]]; then
+  $DOCC preview Sources/$FRAMEWORK_NAME/Documentation.docc -o $OUTPUT_FOLDER --additional-symbol-graph-dir $SYMBOLS_FOLDER
+else
+  $DOCC convert Sources/$FRAMEWORK_NAME/Documentation.docc -o $OUTPUT_FOLDER --additional-symbol-graph-dir $SYMBOLS_FOLDER
+
+  echo "========================================"
+  echo "Starting Local Preview Server"
+  echo "    Address: http://"$(ip route get 1.1.1.1 | grep -oP '(?<=src\s)\d+(\.\d+){3}')"/documentation/corefoundationframework"
+  echo "========================================"
+
+  python3 -m http.server 80 --directory $OUTPUT_FOLDER
+fi
