@@ -13,3 +13,7 @@ resource access, and preferences.
 ### Utilities
 
 - <doc:Byte-Order-Utilities>
+
+### Low-Level Utilities
+
+- <doc:Memory-Management>
