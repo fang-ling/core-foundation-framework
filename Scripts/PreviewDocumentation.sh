@@ -27,6 +27,7 @@ DOCC=$([[ "$(uname -s)" == "Darwin" ]] && echo "xcrun docc" || echo "docc")
 
 FRAMEWORK_NAME="CoreFoundationFramework"
 HEADERS=(
+  Sources/$FRAMEWORK_NAME/Includes/$FRAMEWORK_NAME/LowLevelUtilities/MemoryManagement/CoreFoundationAllocator.h
   Sources/$FRAMEWORK_NAME/Includes/$FRAMEWORK_NAME/Utilities/ByteOrderUtilities/MiscellaneousFunctions/CoreFoundationByteOrderSwap4Bytes.h
 )
 
