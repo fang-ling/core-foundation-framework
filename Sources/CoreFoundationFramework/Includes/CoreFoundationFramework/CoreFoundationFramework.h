@@ -26,4 +26,6 @@
 
 #include <CoreFoundationFramework/Utilities/ByteOrderUtilities/MiscellaneousFunctions/CoreFoundationByteOrderSwap4Bytes.h>
 
+#include <CoreFoundationFramework/CoreFoundationBase.h>
+
 #endif
