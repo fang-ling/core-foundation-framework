@@ -23,6 +23,7 @@
 #include <CoreFoundationFramework/Fundamentals/NumbersDataAndBasicValues/URLs/CoreFoundationURL.h>
 
 #include <CoreFoundationFramework/LowLevelUtilities/MemoryManagement/CoreFoundationAllocator.h>
+#include <CoreFoundationFramework/LowLevelUtilities/MemoryManagement/CoreFoundationRelease.h>
 
 #include <CoreFoundationFramework/Utilities/ByteOrderUtilities/MiscellaneousFunctions/CoreFoundationByteOrderSwap4Bytes.h>
 
