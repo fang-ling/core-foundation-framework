@@ -7,7 +7,7 @@
  *
  *  This source file is part of the CoreFoundationFramework open source project
  *
- *  Copyright (c) 2026 Fang Ling <fangling@fangl.ing>
+ *  Copyright (c) 2026-2027 Fang Ling <fangling@fangl.ing>
  *  Licensed under Apache License v2.0
  *
  *  See LICENSE for license information
@@ -18,6 +18,8 @@
 
 #ifndef CORE_FOUNDATION_FRAMEWORK_H
 #define CORE_FOUNDATION_FRAMEWORK_H
+
+#include <CoreFoundationFramework/Fundamentals/NumbersDataAndBasicValues/URLs/CoreFoundationURL.h>
 
 #include <CoreFoundationFramework/LowLevelUtilities/MemoryManagement/CoreFoundationAllocator.h>
 
