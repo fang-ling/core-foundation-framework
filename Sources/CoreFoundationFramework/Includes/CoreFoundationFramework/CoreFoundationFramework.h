@@ -22,6 +22,7 @@
 #include <CoreFoundationFramework/Fundamentals/Collections/BasicCollections/CoreFoundationDictionary.h>
 #include <CoreFoundationFramework/Fundamentals/NumbersDataAndBasicValues/BinaryData/CoreFoundationMutableData.h>
 #include <CoreFoundationFramework/Fundamentals/NumbersDataAndBasicValues/URLs/CoreFoundationURL.h>
+#include <CoreFoundationFramework/Fundamentals/StringsAndText/Strings/CoreFoundationString.h>
 
 #include <CoreFoundationFramework/LowLevelUtilities/MemoryManagement/CoreFoundationAllocator.h>
 #include <CoreFoundationFramework/LowLevelUtilities/MemoryManagement/CoreFoundationRelease.h>
