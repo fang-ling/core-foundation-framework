@@ -20,6 +20,7 @@
 #define CORE_FOUNDATION_FRAMEWORK_H
 
 #include <CoreFoundationFramework/Fundamentals/Collections/BasicCollections/CoreFoundationDictionary.h>
+#include <CoreFoundationFramework/Fundamentals/NumbersDataAndBasicValues/BinaryData/CoreFoundationMutableData.h>
 #include <CoreFoundationFramework/Fundamentals/NumbersDataAndBasicValues/URLs/CoreFoundationURL.h>
 
 #include <CoreFoundationFramework/LowLevelUtilities/MemoryManagement/CoreFoundationAllocator.h>
